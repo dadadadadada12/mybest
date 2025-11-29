@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sister by Heart ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffeef4 0%, #ffd7e9 30%, #f8c8dc 60%, #e8c7ff 100%);
+    font-family: 'Playfair Display', serif;
+    color: white;
+  }
+
+  /* Dreamy background with moving sparkles */
+  body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover;
+    filter: blur(6px) brightness(0.9);
+    z-index: -2;
+  }
+  body::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(45deg, rgba(255,192,220,0.4), rgba(230,180,255,0.3));
+    z-index: -1;
+  }
+
+  /* Her photo in the centre */
+  .photo {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 12px solid rgba(255,255,255,0.7);
+    box-shadow: 0 20px 60px rgba(200,100,150,0.6);
+    z-index: 10;
+    animation: gentleGlow 6s infinite alternate;
+  }
+
+  /* Main title */
+  .title {
+    position: absolute;
+    top: 18%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Great Vibes', cursive;
+    font-size: 5.5rem;
+    color: #fff;
+    text-shadow: 0 5px 20px rgba(0,0,0,0.4);
+    z-index: 5;
+  }
+
+  /* Falling words of love */
+  .word {
+    position: absolute;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8rem;
+    color: rgba(255,255,255,0.95);
+    pointer-events: none;
+    white-space: nowrap;
+    text-shadow: 0 3px 15px rgba(200,100,150,0.6);
+    animation: fall linear forwards;
+    z-index: 3;
+  }
+
+  /* Real falling roses & hearts */
+  .flower {
+    position: absolute;
+    width: 45px;
+    pointer-events: none;
+    opacity: 0.85;
+    animation: fall linear forwards;
+    z-index: 2;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(1200deg);
+    }
+  }
+
+  @keyframes gentleGlow {
+    from { box-shadow: 0 20px 60px rgba(200,100,150,0.6); }
+    to   { box-shadow: 0 25px 80px rgba(255,150,200,0.8); }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Change this to her photo (upload to imgur.com → direct link) -->
+  <img src="https://i.postimg.cc/KjxnV8fD/IMG-20251128-123153-513.jpg" class="photo" alt="My Sister">
+
+  <h1 class="title">To My Forever Sister ♡</h1>
+
+  <!-- Container for falling words & flowers -->
+  <div id="falling"></div>
+
+<script>
+// ←←← PUT HER PHOTO LINK HERE ←←←
+const herPhoto = "https://i.postimg.cc/KjxnV8fD/IMG-20251128-123153-513.jpg";
+document.querySelector('.photo').src = herPhoto;
+
+// Beautiful love words that fall gently
+const loveWords = [
+  "I love you", "My sister", "Forever yours", "You are my home",
+  "Thank you for you", "My safe place", "Always here", "Soul sister",
+  "You are magic", "Chosen family", "My heart", "Never leaving",
+  "You are enough", "Proud of you", "My angel", "Best friend",
+  "Together forever", "You heal me", "My person", "Endless love"
+];
+
+const flowers = [
+  "https://svgshare.com/i/12K0.svg", // pink rose
+  "https://svgshare.com/i/12JZ.svg", // peach rose
+  "https://svgshare.com/i/12KL.svg", // cherry blossom
+  "https://svgshare.com/i/12KH.svg", // soft flower
+  "https://svgshare.com/i/12Lb.svg"  // heart petals
+];
+
+function createFalling() {
+  // Falling word
+ if (Math.random() > 0.4) {
+   const word = document.createElement('div');
+   word.className = 'word';
+   word.textContent = loveWords[Math.floor(Math.random() * loveWords.length)];
+   word.style.left = Math.random() * 90 + 5 + 'vw';
+   word.style.animationDuration = (12 + Math.random() * 8) + 's';
+   word.style.fontSize = (2.5 + Math.random() * 2) + 'rem';
+   document.getElementById('falling').appendChild(word);
+   setTimeout(() => word.remove(), 25000);
+ }
+
+ // Falling flower/heart
+ const flower = document.createElement('img');
+ flower.src = flowers[Math.floor(Math.random() * flowers.length)];
+ flower.className = 'flower';
+ flower.style.left = Math.random() * 100 + 'vw';
+ flower.style.width = (30 + Math.random() * 40) + 'px';
+ flower.style.animationDuration = (10 + Math.random() * 12) + 's';
+ document.getElementById('falling').appendChild(flower);
+ setTimeout(() => flower.remove(), 25000);
+}
+
+setInterval(createFalling, 400);
+</script>
+
+</body>
+</html>
